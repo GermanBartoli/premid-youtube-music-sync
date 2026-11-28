@@ -9,11 +9,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Obtener este repositorio
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           path: proyecto
       - name: Obtener PreMiD Activities
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: PreMiD/Activities
           ref: 6a581acae68c57315584afd16674fbb14d302f82
@@ -24,7 +24,7 @@ jobs:
             premid
             websites/Y/YouTube Music
       - name: Preparar Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
       - name: Instalar CLI oficial
@@ -51,7 +51,7 @@ jobs:
           printf 'YouTube Music.json\nmetadata.json\npresence.js\n' > esperado.txt
           diff -u esperado.txt contenido.txt
       - name: Guardar ZIP
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: youtube-music-premid
           path: upstream/websites/Y/YouTube Music/dist/YouTube Music.zip
