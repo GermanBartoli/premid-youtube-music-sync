@@ -1,11 +1,24 @@
-# YouTube Music Sync · PreMiD
+<h1 align="center">YouTube Music Sync · PreMiD</h1>
 
-**Actividad para mantener el estado de Discord sincronizado con los cambios de canción de YouTube Music.**
+<p align="center"><strong>Actividad para mantener el estado de Discord sincronizado con los cambios de canción de YouTube Music.</strong></p>
 
-[![Repositorio](https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github)](https://github.com/GermanBartoli/premid-youtube-music-sync)
-[![Verificaciones](https://github.com/GermanBartoli/premid-youtube-music-sync/actions/workflows/validar.yml/badge.svg)](https://github.com/GermanBartoli/premid-youtube-music-sync/actions/workflows/validar.yml)
+<p align="center">
+  <a href="https://github.com/GermanBartoli/premid-youtube-music-sync/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/premid-youtube-music-sync?label=versión&amp;style=flat-square&amp;color=6546aa" alt="Última versión publicada" /></a>
+  <img src="https://img.shields.io/badge/Proyecto-PreMiD-6546aa?style=flat-square" alt="Proyecto · PreMiD" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-YouTube%20Music-6546aa?style=flat-square" alt="Función · YouTube Music" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-Presencia%20en%20Discord-6546aa?style=flat-square" alt="Función · Presencia en Discord" />
+  <a href="https://github.com/GermanBartoli/premid-youtube-music-sync"><img src="https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github" alt="Repositorio" /></a>
+  <a href="https://github.com/GermanBartoli/premid-youtube-music-sync/actions/workflows/validar.yml"><img src="https://github.com/GermanBartoli/premid-youtube-music-sync/actions/workflows/validar.yml/badge.svg" alt="Verificaciones" /></a>
+</p>
 
-[Descargas](https://github.com/GermanBartoli/premid-youtube-music-sync/releases) · [Empezar](#primeros-pasos) · [Mapa del repositorio](#mapa-del-repositorio) · [Autoría](#autoría-de-esta-documentación)
+<p align="center">
+  <a href="https://github.com/GermanBartoli/premid-youtube-music-sync/releases">Descargas</a> ·
+  <a href="#primeros-pasos">Empezar</a> ·
+  <a href="#mapa-del-repositorio">Mapa del repositorio</a> ·
+  <a href="#autoría-de-esta-documentación">Autoría</a>
+</p>
+
+![YouTube Music Sync · PreMiD](docs/media/premid-actividad.png)
 
 ## Primeros pasos
 
