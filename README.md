@@ -3,7 +3,7 @@
 <p align="center"><strong>Actividad para mantener el estado de Discord sincronizado con los cambios de canción de YouTube Music.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/GermanBartoli/premid-youtube-music-sync/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/premid-youtube-music-sync?label=versión&amp;style=flat-square&amp;color=6546aa" alt="Última versión publicada" /></a>
+  <a href="https://github.com/GermanBartoli/premid-youtube-music-sync/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/premid-youtube-music-sync?label=versi%C3%B3n&amp;style=flat-square&amp;color=6546aa" alt="Última versión publicada" /></a>
   <img src="https://img.shields.io/badge/Proyecto-PreMiD-6546aa?style=flat-square" alt="Proyecto · PreMiD" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-YouTube%20Music-6546aa?style=flat-square" alt="Función · YouTube Music" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Presencia%20en%20Discord-6546aa?style=flat-square" alt="Función · Presencia en Discord" />
