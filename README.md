@@ -88,10 +88,12 @@ LICENSE            Mozilla Public License 2.0
 
 El código se compila con la [CLI oficial de PreMiD](https://docs.premid.app/v1/guide/installation.html) dentro del repositorio [PreMiD/Activities](https://github.com/PreMiD/Activities):
 
-1. Copiá el contenido de `activity/` a `websites/Y/YouTube Music/` de una copia de `PreMiD/Activities`.
-2. Instalá las dependencias de desarrollo siguiendo las instrucciones del proyecto oficial.
+1. Prepará dos carpetas hermanas. En `proyecto` colocá este repositorio y en `upstream` una copia limpia de [PreMiD/Activities](https://github.com/PreMiD/Activities/tree/6a581acae68c57315584afd16674fbb14d302f82) en la revisión indicada. Copiá el contenido de `proyecto/activity/` a `upstream/websites/Y/YouTube Music/`.
+2. Desde `upstream`, ejecutá `node ../proyecto/scripts/preparar-bloqueos.mjs`, luego `npm ci --prefix cli`, `npm run build --prefix cli` y `npm ci --ignore-scripts`.
 3. Ejecutá `node cli/dist/index.js build "YouTube Music" --zip` desde la raíz de esa copia.
 4. El resultado aparece en `websites/Y/YouTube Music/dist/`.
+
+El script del segundo paso revisa los dos archivos de bloqueo de la copia oficial antes de actualizar las dependencias de desarrollo `cross-spawn` y `minimatch`. Al actualizar PreMiD, comprobá si ya se pueden retirar los ajustes. Para reproducir la compilación usá una copia nueva por cada ejecución.
 
 El flujo automatizado en [`.github/workflows/validar.yml`](.github/workflows/validar.yml) ejecuta las pruebas, repite la compilación y comprueba que el ZIP contenga los tres archivos requeridos. Ver [arquitectura](docs/arquitectura.md) y [verificaciones](docs/verificacion.md).
 
