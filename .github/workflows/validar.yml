@@ -26,7 +26,7 @@ jobs:
       - name: Preparar Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '26.15.0'
+          node-version: '26.15.1'
       - name: Actualizar los dos bloqueos de PreMiD antes de instalar
         working-directory: upstream
         run: node ../proyecto/scripts/preparar-bloqueos.mjs
