@@ -70,7 +70,7 @@ Descargá el ZIP **`YouTube.Music.zip`** desde el [último release](https://gith
 3. Desactivá la actividad oficial de YouTube Music si ambas aparecen activas para el mismo sitio.
 4. Abrí o recargá [music.youtube.com](https://music.youtube.com/), reproducí una canción y comprobá el estado en Discord.
 
-La [guía de carga de PreMiD](https://docs.premid.app/v1/guide/loading-activities.html) explica este flujo. Necesitás la extensión de PreMiD y Discord de escritorio. **v0.0.3** es la versión publicada aquí y contiene la actividad **3.4.7**.
+La [guía de carga de PreMiD](https://docs.premid.app/v1/guide/loading-activities.html) explica este flujo. Necesitás la extensión de PreMiD y Discord de escritorio. **v0.0.14** contiene la actividad **3.4.8**.
 
 ## Estructura
 
@@ -93,13 +93,13 @@ El código se compila con la [CLI oficial de PreMiD](https://docs.premid.app/v1/
 3. Ejecutá `node cli/dist/index.js build "YouTube Music" --zip` desde la raíz de esa copia.
 4. El resultado aparece en `websites/Y/YouTube Music/dist/`.
 
-El script del segundo paso revisa los dos archivos de bloqueo de la copia oficial antes de actualizar las dependencias de desarrollo `cross-spawn` y `minimatch`. Al actualizar PreMiD, comprobá si ya se pueden retirar los ajustes. Para reproducir la compilación usá una copia nueva por cada ejecución.
+El script del segundo paso revisa los dos archivos de bloqueo de la copia oficial antes de actualizar las dependencias de desarrollo `cross-spawn`, `hono`, `minimatch`, `brace-expansion` y `@isaacs/nonrecursive-glob-match`. Al actualizar PreMiD, comprobá si ya se pueden retirar los ajustes. Para reproducir la compilación usá una copia nueva por cada ejecución.
 
 El flujo automatizado en [`.github/workflows/validar.yml`](.github/workflows/validar.yml) ejecuta las pruebas, repite la compilación y comprueba que el ZIP contenga los tres archivos requeridos. Ver [arquitectura](docs/arquitectura.md) y [verificaciones](docs/verificacion.md).
 
 ## Límites y privacidad
 
-La actividad depende del DOM y del reproductor de YouTube Music; un cambio de su interfaz puede requerir otra actualización. Se verificó la URL de 544 × 544 píxeles de una canción real y se probaron los casos de miniaturas. La nitidez también depende de la calidad de la imagen original. **Todavía no se verificó el estado final en Discord con el ZIP v0.0.3 cargado en PreMiD.**
+La actividad depende del DOM y del reproductor de YouTube Music; un cambio de su interfaz puede requerir otra actualización. Se verificó la URL de 544 × 544 píxeles de una canción real y se probaron los casos de miniaturas. La nitidez también depende de la calidad de la imagen original. **Todavía no se verificó el estado final en Discord con el ZIP v0.0.14 cargado en PreMiD.**
 
 El código de la actividad lee información de la pestaña de YouTube Music para que PreMiD muestre el estado en Discord. No incluye servidor propio, telemetría ni credenciales. Los botones y enlaces llevan a YouTube Music cuando están habilitados.
 
