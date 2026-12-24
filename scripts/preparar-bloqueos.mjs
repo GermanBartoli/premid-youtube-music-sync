@@ -27,7 +27,7 @@ const preparados = bloqueos.map(([ruta, huella]) => {
   for (const [nombre, version, integrity, dependencias] of ajustes) {
     const paquete = bloqueo.packages[`node_modules/${nombre}`]
     paquete.version = version
-    paquete.resolved = `https://registry.npmjs.org/${nombre}/-/${nombre}-${version}.tgz`
+    paquete.resolved = `https://registry.npmjs.org/${nombre}/-/${nombre.split('/').at(-1)}-${version}.tgz`
     paquete.integrity = integrity
     if (dependencias) paquete.dependencies = dependencias
   }
