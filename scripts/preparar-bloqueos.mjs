@@ -9,11 +9,12 @@ const bloqueos = [
 ]
 
 const ajustes = [
-  ['cross-spawn', '7.1.2', 'sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg=='],
-  ['hono', '4.13.28', 'sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw=='],
-  ['minimatch', '11.0.22', 'sha512-1/hfIjxy9W/DwrhEJSixQiEok82IMlLFK8Wsov3AkQrDz4nYD2jkRhSApxw0enJAodDGUf6Z14aS0IFj5f9SxA==', { '@isaacs/nonrecursive-glob-match': '^1.1.10', 'brace-expansion': '^5.1.6' }],
-  ['brace-expansion', '5.1.6', 'sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw=='],
-  ['@isaacs/nonrecursive-glob-match', '1.1.10', 'sha512-pQMvZGBgtTvvolXXMI9LP5wlvBWgSXYV9tsjn46E7oh6+LSm+xKCLwBEGblk6XUlyjcbKd1m4khoIwaiMCXs+w=='],
+  ['cross-spawn', '8.0.0', 'sha512-2/KkEzBTPqb9q9+cS43hbAmkAeD9WDSNAwXbwJz4bRbntJnMpFamzCCDfhzgGIp8HnZ8dkSmhPpcHGWTGlqd3g==', { 'path-key': '^4.0.0', 'shebang-command': '^2.0.0' }],
+  ['path-key', '4.0.0', 'sha512-haREypq7xkM7ErfgIyA0z+Bj4AGKlMSdlQE2jvJo6huWD1EdkKYV+G/T4nq0YEF2vgTT8kqMFKo1uHn950r4SQ=='],
+  ['hono', '5.0.6', 'sha512-1mYlei4WmYX7vg/+hN1Ok4MLmC2U6quQBOG4xBfwVIuAzmfWMckdF8N7oNqRNZrsGLF7iuhMvvxt660gf/C5SQ=='],
+  ['minimatch', '11.0.28', 'sha512-jtXG/cRrI1RoEbBqbbMYLA/+rXk52vFbsbo5wW4+YnBnUwhQHbVT0/mPgdfwTlKq2m2MGRrWKELY/UomAaL0VQ==', { 'brace-expansion': '^5.1.6', '@isaacs/nonrecursive-glob-match': '^1.1.13' }],
+  ['brace-expansion', '5.1.6', 'sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==', { 'balanced-match': '^4.0.2' }],
+  ['@isaacs/nonrecursive-glob-match', '1.1.13', 'sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ=='],
 ]
 
 // Validar los dos archivos antes de escribir el primero.
@@ -31,7 +32,11 @@ const preparados = bloqueos.map(([ruta, huella]) => {
     paquete.integrity = integrity
     if (dependencias) paquete.dependencies = dependencias
   }
-  return [ruta, JSON.stringify(bloqueo, null, 2) + '\n']
+  // Informar a npm de los cambios de versión mayor antes de validar el bloqueo.
+  const archivo = ruta.replace('package-lock.json', 'package.json')
+  const manifiesto = JSON.parse(readFileSync(archivo, 'utf8'))
+  manifiesto.overrides = { ...manifiesto.overrides, ...Object.fromEntries(ajustes.map(([nombre, version]) => [nombre, version])) }
+  return [[archivo, manifiesto], [ruta, bloqueo]]
 })
 
-for (const [ruta, contenido] of preparados) writeFileSync(ruta, contenido)
+for (const [ruta, datos] of preparados.flat()) writeFileSync(ruta, JSON.stringify(datos, null, 2) + '\n')
