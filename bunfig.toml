@@ -1,0 +1,9 @@
+[fmt]
+endOfLine = "crlf"
+printWidth = 100
+
+[lint]
+maxWarnings = 0
+
+[test]
+coverageReporter = ["text", "lcov"]

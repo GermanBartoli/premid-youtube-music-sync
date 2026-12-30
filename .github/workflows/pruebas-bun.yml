@@ -1,0 +1,63 @@
+name: Pruebas de Bun
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      informe: ${{ steps.medir.outputs.informe }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.15.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.5.0
+
+      - run: bun run lint
+      - name: Comparar las mismas pruebas con Node y Bun
+        id: medir
+        run: |
+          estado=0
+          node .github/comparar-bun.mjs "$RUNNER_TEMP/informe.json" || estado=$?
+          echo "informe=$(base64 -w0 "$RUNNER_TEMP/informe.json")" >> "$GITHUB_OUTPUT"
+          exit "$estado"
+  informar:
+    needs: pruebas
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - name: Entregar solo el resultado firmado a la Bóveda
+        env:
+          INFORME: ${{ needs.pruebas.outputs.informe }}
+          ESTADO: ${{ needs.pruebas.result }}
+        run: |
+          node --input-type=module <<'JS'
+          const destino = "https://resultados-bun-bartoli.bartoligerman497.workers.dev/resultado";
+          const url=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+          url.searchParams.set("audience",destino);
+          const res=await fetch(url,{headers:{Authorization:"Bearer "+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}});
+          if(!res.ok)throw Error("Falta la identidad de GitHub");
+          const {value}=await res.json();
+          const informe=process.env.INFORME?JSON.parse(Buffer.from(process.env.INFORME,"base64").toString()):{ok:false,etapa:"Preparación"};
+          if(process.env.ESTADO!=="success")informe.ok=false;
+          for(let intento=0;intento<9;intento++){
+            const r=await fetch(destino,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+value},body:JSON.stringify(informe),redirect:"error",signal:AbortSignal.timeout(12000)}).catch(()=>null);
+            if(r?.ok)break;
+            if(intento===8)throw Error("La Bóveda no confirmó la entrega. HTTP "+(r?.status||0));
+            await new Promise(resolve=>setTimeout(resolve,15000));
+          }
+          JS

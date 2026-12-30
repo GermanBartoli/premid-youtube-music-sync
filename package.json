@@ -1,0 +1,14 @@
+{
+  "name": "premid-youtube-music-sync",
+  "private": true,
+  "scripts": {
+    "test": "bun run test:bun",
+    "test:bun": "bun test --isolate --no-env-file --no-install ./pruebas-bun/",
+    "test:node": "node --test ./pruebas-bun/*.test.mjs",
+    "lint": "bun lint --no-script .github/comparar-bun.mjs pruebas-bun/",
+    "fmt": "bun fmt --no-script --changed=HEAD \"**/*.{js,mjs,ts,tsx}\"",
+    "fmt:check": "bun fmt --no-script --check --changed=HEAD \"**/*.{js,mjs,ts,tsx}\"",
+    "cobertura": "bun run test:bun --coverage",
+    "verificar": "bun run --parallel lint cobertura"
+  }
+}
