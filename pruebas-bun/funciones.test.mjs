@@ -49,6 +49,12 @@ test("Reproduce, pausa y recupera datos del reproductor alternativo", (t) => {
     querySelector: (s) => ({ textContent: s.endsWith("current") ? "0:05" : "2:00" }),
   };
   assert.deepEqual(pista.getCurrentAndTotalTime(), ["0:05", "2:00"]);
+  document.querySelectorAll = () => [artista];
+  assert.equal(pista.getMediaData().album, undefined);
+  elementos[".complex-string.ytmusic-player-bar"] = {
+    querySelector: () => ({ textContent: " Disco alternativo " }),
+  };
+  assert.equal(pista.getMediaData().album, "Disco alternativo");
   delete elementos[".video-stream"];
   delete elementos["#song-image img"];
   assert.equal(pista.getMediaData().playbackState, "none");
