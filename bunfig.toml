@@ -6,4 +6,5 @@ printWidth = 100
 maxWarnings = 0
 
 [test]
+coverageThreshold = { functions = 1.0 }
 coverageReporter = ["text", "lcov"]
