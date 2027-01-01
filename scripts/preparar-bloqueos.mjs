@@ -14,10 +14,10 @@ const ajustes = [
   ['ws', '8.23.4', 'sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw=='],
   ['cross-spawn', '8.0.0', 'sha512-2/KkEzBTPqb9q9+cS43hbAmkAeD9WDSNAwXbwJz4bRbntJnMpFamzCCDfhzgGIp8HnZ8dkSmhPpcHGWTGlqd3g==', { 'path-key': '^4.0.0', 'shebang-command': '^2.0.0' }],
   ['path-key', '4.0.0', 'sha512-haREypq7xkM7ErfgIyA0z+Bj4AGKlMSdlQE2jvJo6huWD1EdkKYV+G/T4nq0YEF2vgTT8kqMFKo1uHn950r4SQ=='],
-  ['hono', '5.0.7', 'sha512-YZ0M/t5liB3gN9ik2qzVucEixBVRT/Yv3RL4WrQH+LHD1Bkxk3GKaHJ+eAj+4LtLq+2rA1Ce2tsaO2pNW3e5nQ=='],
-  ['minimatch', '11.0.31', 'sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==', { 'brace-expansion': '^5.1.6', '@isaacs/nonrecursive-glob-match': '^1.1.14' }],
+  ['hono', '5.0.8', 'sha512-aqbUkZnz3AJIBk7bjIOivW3rsoYTgU0lQkP7u9HoPLu3z773Qtiiz93mZ7sd4fhYv/s84uubDV9m29fkLy/LVg=='],
+  ['minimatch', '11.0.33', 'sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==', { 'brace-expansion': '^5.1.6', '@isaacs/nonrecursive-glob-match': '^1.1.15' }],
   ['brace-expansion', '5.1.6', 'sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==', { 'balanced-match': '^4.0.2' }],
-  ['@isaacs/nonrecursive-glob-match', '1.1.14', 'sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q=='],
+  ['@isaacs/nonrecursive-glob-match', '1.1.15', 'sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg=='],
 ];
 
 // Validar los dos archivos antes de escribir el primero.
